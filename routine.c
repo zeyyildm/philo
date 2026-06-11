@@ -23,8 +23,7 @@ static void	*handle_single_philo(t_philo *philo)
 {
 	pthread_mutex_lock(philo->left_fork);
 	print_thread(philo, "has taken a left fork");
-	ft_usleep(philo->data->time_to_die, philo->data);
-	print_thread(philo, "died");
+	ft_usleep(philo->data->time_to_die, philo);
 	pthread_mutex_unlock(philo->left_fork);
 	return (NULL);
 }
@@ -42,16 +41,12 @@ static void	eat(t_philo *philo)
 	pthread_mutex_lock(&philo->data->eat_mutex);
 	philo->last_meal = get_time();
 	philo->eat_count++;
-	pthread_mutex_unlock(&philo->data->eat_mutex);
-	print_thread(philo, "is eating");
-	ft_usleep(philo->data->time_to_eat, philo->data);
 	if (philo->data->must_eat != -1
 		&& philo->eat_count == philo->data->must_eat)
-	{
-		pthread_mutex_lock(&philo->data->eat_mutex);
 		philo->data->all_ate++;
-		pthread_mutex_unlock(&philo->data->eat_mutex);
-	}
+	pthread_mutex_unlock(&philo->data->eat_mutex);
+	print_thread(philo, "is eating");
+	ft_usleep(philo->data->time_to_eat, philo);
 }
 
 void	*routine(void *arg)
@@ -70,7 +65,7 @@ void	*routine(void *arg)
 		pthread_mutex_unlock(philo->right_fork);
 		pthread_mutex_unlock(philo->left_fork);
 		print_thread(philo, "is sleeping");
-		ft_usleep(philo->data->time_to_sleep, philo->data);
+		ft_usleep(philo->data->time_to_sleep, philo);
 		print_thread(philo, "is thinking");
 	}
 	return (NULL);

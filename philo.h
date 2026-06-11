@@ -45,7 +45,9 @@ long long			get_time(void);
 void				print_thread(t_philo *philo, char *msg);
 int					ft_atoi(const char *ptr);
 void				start_simulation(t_data *data, t_philo *philos);
-void				ft_usleep(long long ms, t_data *data);
+void				ft_usleep(long long ms, t_philo *philo);
 void				*routine(void *arg);
+void				monitor(t_data *data, t_philo *philo);
+int					is_dead(t_philo *philo);
 
 #endif

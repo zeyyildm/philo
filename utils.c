@@ -17,14 +17,14 @@ void	print_thread(t_philo *philo, char *msg)
 	pthread_mutex_unlock(&philo->data->p_mutex);
 }
 
-void	ft_usleep(long long ms, t_data *data)
+void	ft_usleep(long long ms, t_philo *philo)
 {
 	long long	start;
 
 	start = get_time();
 	while (get_time() - start < ms)
 	{
-		if (is_dead(data))
+		if (is_dead(philo))
 			break ;
 		usleep(500);
 	}
