@@ -1,7 +1,7 @@
 NAME		= philo
  
-CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -pthread
+CFLAGS  = -Wall -Wextra -Werror
+LDFLAGS = -pthread
  
 SRCS		= main.c \
 			  init.c \
@@ -9,15 +9,15 @@ SRCS		= main.c \
 			  monitor.c \
 			  utils.c \
 			  cleanup.c \
-			  parse.c
+			  parser.c
  
 OBJS		= $(SRCS:.c=.o)
  
 all:		$(NAME)
  
 $(NAME):	$(OBJS)
-			$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
- 
+			$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
+
 %.o:		%.c philo.h
 			$(CC) $(CFLAGS) -c $< -o $@
  
