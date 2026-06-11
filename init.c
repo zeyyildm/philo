@@ -1,15 +1,3 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   init.c                                                        :+:      :+:    :+:    */
-/*                                                               +:+ +:+         +:+      */
-/*   By: zeynepyildirim <zeynepyildirim@student.42istan        +#+  +:+       +#+         */
-/*                                                           +#+#+#+#+#+   +#+            */
-/*   Created: 2026/06/11 16:04:58 by zeynepyildi                  #+#    #+#              */
-/*   Updated: 2026/06/11 16:04:58 by zeynepyildi                 ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
-
 #include "philo.h"
 
 static int	init_forks(t_data *data)
@@ -71,7 +59,6 @@ int	init_data(int ac, char **av, t_data *data)
 	data->time_start = 0;
 	if (data->p_count < 1 || data->p_count > 200)
 		return (write(2, "Error: invalid philosopher count\n", 32), 0);
-	
 	if (data->must_eat != -1 && data->must_eat < 1)
 		return (write(2, "Error: meal count must be positive\n", 34), 0);
 	return (1);
