@@ -16,3 +16,26 @@ void	print_thread(t_philo *philo, char *msg)
 			msg);
 	pthread_mutex_unlock(&philo->data->p_mutex);
 }
+
+void	ft_usleep(long long ms, t_data *data)
+{
+	long long	start;
+
+	start = get_time();
+	while (get_time() - start < ms)
+	{
+		if (is_dead(data))
+			break ;
+		usleep(500);
+	}
+}
+
+int	is_dead(t_philo *philo)
+{
+	int	dead;
+
+	pthread_mutex_lock(&philo->data->dead_mutex);
+	dead = philo->data->is_dead;
+	pthread_mutex_unlock(&philo->data->dead_mutex);
+	return (dead);
+}
